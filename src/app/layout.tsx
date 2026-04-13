@@ -21,12 +21,12 @@ export const metadata: Metadata = {
   title: "Reparo — AI-Powered Supply Chain Management for CPG Brands",
   description:
     "Real-time inventory visibility, AI-driven replenishment, and automated purchase orders for CPG brands selling across e-commerce, marketplaces, and retail.",
-  metadataBase: new URL("https://reparo.co.in"),
+  metadataBase: new URL("https://www.goreparo.com"),
   openGraph: {
     title: "Reparo — AI-Powered Supply Chain Management for CPG Brands",
     description:
       "Real-time inventory visibility, AI-driven replenishment, and automated purchase orders for CPG brands selling across e-commerce, marketplaces, and retail.",
-    url: "https://reparo.co.in",
+    url: "https://www.goreparo.com",
     siteName: "Reparo",
     type: "website",
   },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
       "Real-time inventory visibility, AI-driven replenishment, and automated purchase orders for CPG brands selling across e-commerce, marketplaces, and retail.",
   },
   alternates: {
-    canonical: "https://reparo.co.in",
+    canonical: "https://www.goreparo.com",
   },
 };
 
@@ -59,7 +59,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "Reparo",
-              url: "https://reparo.co.in",
+              url: "https://www.goreparo.com",
               description:
                 "AI-powered supply chain management for CPG brands",
               sameAs: [],

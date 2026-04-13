@@ -3,7 +3,11 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
-export default function Navbar() {
+interface NavbarProps {
+  variant?: "dark" | "light";
+}
+
+export default function Navbar({ variant = "dark" }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -14,29 +18,32 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // When variant is "light", always use the scrolled/light appearance
+  const isLight = variant === "light" || scrolled;
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+        isLight
           ? "bg-white/90 backdrop-blur-md border-b border-gray-200 shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
           : "bg-transparent"
       }`}
     >
       <div
         className={`max-w-container mx-auto px-6 flex items-center justify-between transition-all duration-300 ${
-          scrolled ? "h-14" : "h-16"
+          isLight ? "h-14" : "h-16"
         }`}
       >
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <div
             className={`w-7 h-7 flex items-center justify-center transition-colors duration-500 ${
-              scrolled ? "bg-accent" : "bg-white/10 border border-white/20"
+              isLight ? "bg-accent" : "bg-white/10 border border-white/20"
             }`}
           >
             <span
               className={`text-xs font-bold transition-colors duration-500 ${
-                scrolled ? "text-white" : "text-white/90"
+                isLight ? "text-white" : "text-white/90"
               }`}
             >
               R
@@ -44,7 +51,7 @@ export default function Navbar() {
           </div>
           <span
             className={`text-[20px] font-semibold tracking-tighter transition-colors duration-500 ${
-              scrolled ? "text-gray-900" : "text-white"
+              isLight ? "text-gray-900" : "text-white"
             }`}
           >
             Reparo
@@ -56,7 +63,7 @@ export default function Navbar() {
           <Link
             href="/product"
             className={`text-[15px] font-medium transition-colors duration-500 ${
-              scrolled
+              isLight
                 ? "text-gray-500 hover:text-gray-900"
                 : "text-white/60 hover:text-white"
             }`}
@@ -66,7 +73,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             className={`text-[15px] font-medium transition-colors duration-500 ${
-              scrolled
+              isLight
                 ? "text-gray-500 hover:text-gray-900"
                 : "text-white/60 hover:text-white"
             }`}
@@ -80,7 +87,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             className={`inline-flex items-center px-5 py-2.5 text-[15px] font-medium transition-all duration-500 hover:scale-[1.02] ${
-              scrolled
+              isLight
                 ? "bg-accent text-white hover:bg-accent-hover"
                 : "bg-white text-gray-900 hover:bg-white/90"
             }`}
@@ -92,7 +99,7 @@ export default function Navbar() {
         {/* Mobile menu button */}
         <button
           className={`md:hidden p-2 transition-colors duration-500 ${
-            scrolled ? "text-gray-500" : "text-white/70"
+            isLight ? "text-gray-500" : "text-white/70"
           }`}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
@@ -113,7 +120,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           className={`md:hidden px-6 py-4 space-y-3 ${
-            scrolled
+            isLight
               ? "bg-white border-t border-gray-200"
               : "bg-hero-bg/95 backdrop-blur-md border-t border-white/10"
           }`}
@@ -121,7 +128,7 @@ export default function Navbar() {
           <Link
             href="/product"
             className={`block text-[15px] font-medium ${
-              scrolled ? "text-gray-500" : "text-white/70"
+              isLight ? "text-gray-500" : "text-white/70"
             }`}
             onClick={() => setMobileOpen(false)}
           >
@@ -130,7 +137,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             className={`block text-[15px] font-medium ${
-              scrolled ? "text-gray-500" : "text-white/70"
+              isLight ? "text-gray-500" : "text-white/70"
             }`}
             onClick={() => setMobileOpen(false)}
           >
@@ -139,7 +146,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             className={`block text-center px-5 py-2.5 text-[15px] font-medium ${
-              scrolled
+              isLight
                 ? "bg-accent text-white"
                 : "bg-white text-gray-900"
             }`}
