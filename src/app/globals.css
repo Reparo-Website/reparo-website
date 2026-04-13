@@ -2,26 +2,328 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+  background: #ffffff;
 }
+
+/* ── Dark Hero ── */
+
+.hero-dark {
+  background: #07070f;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated mesh gradient */
+@keyframes mesh-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 100%;
+  }
+}
+
+.hero-mesh {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      ellipse 60% 50% at 20% 30%,
+      rgba(124, 58, 237, 0.12) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 80% 60%,
+      rgba(6, 182, 212, 0.08) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 40% at 50% 80%,
+      rgba(124, 58, 237, 0.06) 0%,
+      transparent 60%
+    );
+  background-size: 200% 200%;
+  animation: mesh-drift 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Dot-grid texture */
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* Dark-to-light transition — removed for clean cuts */
+
+/* ── AI Showcase Animations ── */
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes ai-step-1 {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  15%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ai-step-2 {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  35%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ai-step-3 {
+  0%,
+  55% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  60%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.ai-step-1 {
+  animation: ai-step-1 10s ease-in-out infinite;
+}
+.ai-step-2 {
+  animation: ai-step-2 10s ease-in-out infinite;
+}
+.ai-step-3 {
+  animation: ai-step-3 10s ease-in-out infinite;
+}
+
+/* ── Hero Entrance ── */
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: hero-fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.hero-animate-delay-1 {
+  animation-delay: 0.15s;
+}
+.hero-animate-delay-2 {
+  animation-delay: 0.3s;
+}
+.hero-animate-delay-3 {
+  animation-delay: 0.5s;
+}
+.hero-animate-delay-4 {
+  animation-delay: 0.7s;
+}
+
+/* Hero headline text reveal */
+@keyframes text-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+.hero-text-reveal {
+  clip-path: inset(0 100% 0 0);
+  animation: text-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.9s;
+}
+
+/* Hero mockup perspective tilt */
+.mockup-tilt {
+  transform: perspective(2000px) rotateX(2deg);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .mockup-tilt {
+  transform: perspective(2000px) rotateX(0deg);
+}
+
+/* ── Logo bar scroll ── */
+
+@keyframes scroll-logos {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.logo-scroll {
+  animation: scroll-logos 25s linear infinite;
+}
+
+.logo-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* ── Feature TOC ── */
+
+.toc-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: #9CA3AF;
+  background: transparent;
+  border: none;
+  transition: color 0.3s ease, font-weight 0.15s ease;
+}
+
+.toc-btn:hover {
+  color: #6B7280;
+}
+
+.toc-btn[data-active="true"] {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* ── Grid Lines (dark sections only) ── */
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.grid-lines::before {
+  content: "";
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Glass Bubble & Chat ── */
+
+.glass-bubble {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(60px);
+  -webkit-backdrop-filter: blur(60px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@keyframes chat-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 0.8;
+    transform: translateY(-2px);
+  }
+}
+
+/* ── Utilities ── */
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* ── Contact page fade-in ── */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
