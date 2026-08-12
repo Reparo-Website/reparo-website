@@ -28,8 +28,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         serif: ["var(--font-instrument-serif)", "Georgia", "serif"],
+        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        script: ["var(--font-caveat)", "cursive"],
       },
       letterSpacing: {
         tighter: "-0.02em",

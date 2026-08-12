@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 export default function NotFound() {
   return (
     <>
-      <Navbar variant="light" />
+      <Navbar />
       <main className="min-h-[80vh] flex items-center justify-center px-6">
         <div className="max-w-container mx-auto text-center">
           <h1 className="text-[120px] md:text-[160px] font-bold leading-none tracking-tighter text-gray-200">
