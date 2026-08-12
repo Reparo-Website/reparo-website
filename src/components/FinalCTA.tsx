@@ -1,35 +1,57 @@
-import Link from "next/link";
-import AnimateOnScroll from "./AnimateOnScroll";
+import { Arrow, Btn } from "./v4/primitives";
 
 export default function FinalCTA() {
   return (
-    <section className="py-20 md:py-28 px-6 bg-surface border-t border-gray-200">
-      <div className="mx-auto max-w-container text-center">
-        <AnimateOnScroll>
-          <h2 className="text-3xl md:text-[40px] md:leading-[48px] font-bold tracking-tighter text-gray-900">
-            Your competitors are already automating
-          </h2>
-          <p className="mt-4 text-lg text-gray-500 max-w-xl mx-auto">
-            30 minutes. We&apos;ll show you what your supply chain looks like on autopilot.
-          </p>
-          <div className="mt-8">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-8 py-4 bg-accent text-white text-base font-semibold hover:bg-accent-hover transition-all duration-200 hover:scale-[1.02]"
-            >
-              Book a 30-minute demo
-            </Link>
-          </div>
+    <section
+      className="v4-sec v4-sec--cta"
+      style={{
+        borderTop: "1px solid var(--rule)",
+        textAlign: "center",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        aria-hidden
+        style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: 0.35 }}
+      >
+        <svg viewBox="0 0 1200 400" style={{ width: "100%", height: "100%" }}>
+          <circle cx="200" cy="200" r="80" fill="var(--blue-soft)">
+            <animate attributeName="r" values="80;90;80" dur="4s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="1000" cy="150" r="60" fill="var(--cream)">
+            <animate attributeName="r" values="60;70;60" dur="5s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="900" cy="300" r="40" fill="var(--blue-soft)" />
+          <circle cx="150" cy="350" r="50" fill="var(--cream)" />
+        </svg>
+      </div>
 
-          {/* Trust badges */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-gray-400">
-            <span>No credit card required</span>
-            <span className="hidden sm:inline">&middot;</span>
-            <span>30-minute call</span>
-            <span className="hidden sm:inline">&middot;</span>
-            <span>Free walkthrough</span>
-          </div>
-        </AnimateOnScroll>
+      <div style={{ position: "relative", maxWidth: 800, margin: "0 auto" }}>
+        <h2
+          style={{
+            fontSize: "clamp(36px, 5vw, 72px)",
+            fontWeight: 430,
+            letterSpacing: "-0.028em",
+            lineHeight: 1,
+            margin: 0,
+          }}
+        >
+          Your competitors are
+          <br />
+          already <em style={{ fontStyle: "italic", color: "var(--blue)" }}>automating.</em>
+        </h2>
+        <p style={{ fontSize: 17, color: "var(--ink-3)", marginTop: 24 }}>
+          30 minutes. We&apos;ll show you what your supply chain looks like on autopilot.
+        </p>
+        <div style={{ marginTop: 36 }}>
+          <Btn variant="ink" size="lg" icon={<Arrow size={16} />} href="/contact">
+            Book a 30-minute demo
+          </Btn>
+        </div>
+        <div className="mono" style={{ marginTop: 20, fontSize: 12, color: "var(--muted)" }}>
+          No credit card · 30-min call · Free walkthrough
+        </div>
       </div>
     </section>
   );

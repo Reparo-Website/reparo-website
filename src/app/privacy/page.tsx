@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default function PrivacyPolicy() {
   return (
     <>
-      <Navbar variant="light" />
-      <main className="pt-32 pb-20">
+      <Navbar />
+      <main className="pt-16 pb-20">
         <div className="mx-auto max-w-container px-6">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-gray-900 mb-10">

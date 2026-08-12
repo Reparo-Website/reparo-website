@@ -1,44 +1,73 @@
-import AnimateOnScroll from "./AnimateOnScroll";
-
-const integrations = [
-  { name: "Shopify", color: "bg-green-50 text-green-700 border-green-200" },
-  { name: "Amazon", color: "bg-orange-50 text-orange-700 border-orange-200" },
-  { name: "Google Sheets", color: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-  { name: "EasyEcom", color: "bg-blue-50 text-blue-700 border-blue-200" },
-  { name: "Unicommerce", color: "bg-indigo-50 text-indigo-700 border-indigo-200" },
-  { name: "WooCommerce", color: "bg-yellow-50 text-yellow-700 border-yellow-200" },
-  { name: "Faire", color: "bg-orange-50 text-orange-700 border-orange-200" },
-  { name: "NetSuite", color: "bg-purple-50 text-purple-700 border-purple-200" },
-  { name: "POS Systems", color: "bg-gray-50 text-gray-600 border-gray-200" },
+const LOGOS = [
+  "Shopify",
+  "Amazon",
+  "Google Sheets",
+  "EasyEcom",
+  "Unicommerce",
+  "WooCommerce",
+  "Faire",
+  "NetSuite",
+  "POS Systems",
 ];
 
 export default function Integrations() {
   return (
-    <section className="py-20 md:py-28 px-6 bg-surface border-t border-gray-200">
-
-      <div className="mx-auto max-w-container">
-        <AnimateOnScroll>
-          <h2 className="text-center text-3xl md:text-[40px] md:leading-[48px] font-bold tracking-tighter text-gray-900">
-            Connects to everything
+    <section className="v4-sec" style={{ borderTop: "1px solid var(--rule)" }}>
+      <div className="v4-int-grid">
+        <div>
+          <span className="eyebrow">05 · Integrations</span>
+          <h2
+            className="reveal"
+            style={{
+              fontSize: "clamp(30px, 3.1vw, 44px)",
+              fontWeight: 440,
+              letterSpacing: "-0.025em",
+              margin: "20px 0 16px",
+              lineHeight: 1.05,
+            }}
+          >
+            Connects to everything you already use.
           </h2>
-          <p className="mt-4 text-center text-gray-500 max-w-lg mx-auto">
-            Plug into your existing stack in minutes. More integrations added
-            every month.
+          <p style={{ fontSize: 15, color: "var(--ink-3)", lineHeight: 1.55, margin: 0 }}>
+            Plug into your existing stack in minutes. More integrations added every month.
           </p>
-        </AnimateOnScroll>
-
-        <AnimateOnScroll>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            {integrations.map((item) => (
+        </div>
+        <div className="v4-g3-10">
+          {LOGOS.map((l) => (
+            <div
+              key={l}
+              className="tile"
+              style={{
+                background: "#fff",
+                border: "1px solid var(--rule-strong)",
+                borderRadius: 10,
+                padding: "18px 20px",
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+              }}
+            >
               <span
-                key={item.name}
-                className={`inline-flex items-center px-4 py-2 text-sm font-medium border ${item.color} hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200`}
+                className="mono"
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: 6,
+                  background: "var(--cream)",
+                  border: "1px solid var(--rule-strong)",
+                  display: "grid",
+                  placeItems: "center",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  flexShrink: 0,
+                }}
               >
-                {item.name}
+                {l[0]}
               </span>
-            ))}
-          </div>
-        </AnimateOnScroll>
+              <span style={{ fontSize: 14, fontWeight: 500 }}>{l}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

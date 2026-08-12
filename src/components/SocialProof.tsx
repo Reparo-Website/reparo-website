@@ -1,143 +1,86 @@
-"use client";
+import CountUp from "./v4/CountUp";
 
-import { useEffect, useRef, useState } from "react";
-
-function useCountUp(target: number, trigger: boolean) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!trigger) return;
-    const duration = 1500;
-    const startTime = performance.now();
-    let frame: number;
-    const animate = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(eased * target));
-      if (progress < 1) frame = requestAnimationFrame(animate);
-    };
-    frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
-  }, [target, trigger]);
-
-  return count;
-}
-
-function MetricItem({
-  target,
-  suffix,
-  label,
-}: {
-  target: number;
-  suffix: string;
-  label: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [triggered, setTriggered] = useState(false);
-  const count = useCountUp(target, triggered);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || triggered) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTriggered(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [triggered]);
-
-  return (
-    <div ref={ref}>
-      <p className="text-3xl md:text-4xl font-bold tracking-tight text-accent">
-        {count}
-        {suffix}
-      </p>
-      <p className="mt-2 text-sm text-gray-500">{label}</p>
-    </div>
-  );
-}
+const STATS: [number, string, string, string][] = [
+  [62, "%", "Reduction in stockouts", "−"],
+  [8, " hrs", "Saved per team per week", ""],
+  [14, "%", "Fill rate improvement", "+"],
+  [22, "%", "On-time PO rate", "+"],
+];
 
 export default function SocialProof() {
   return (
-    <section className="py-20 md:py-28 px-6 bg-surface border-t border-gray-200">
-      <div className="mx-auto max-w-container">
-        {/* Testimonial block */}
-        <div className="max-w-3xl mx-auto text-center">
-          {/* Large decorative quotation mark */}
-          <svg
-            className="w-14 h-14 md:w-20 md:h-20 text-accent/15 mx-auto mb-6 md:mb-8"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-          </svg>
-
-          {/* Quote — large, bold, sans-serif */}
-          <blockquote className="text-2xl md:text-[32px] md:leading-[42px] lg:text-[36px] lg:leading-[48px] font-bold tracking-tight text-gray-900">
-            We used to start every Monday pulling data from five different
-            places just to figure out what to reorder. Now I open Reparo,
-            approve the AI&apos;s recommendations, and I&apos;m done before my
-            coffee gets cold.
-          </blockquote>
-
-          {/* Attribution */}
-          <div className="mt-8 flex items-center justify-center gap-3">
-            <div className="w-10 h-10 bg-accent/10 flex items-center justify-center">
-              <span className="text-sm font-bold text-accent">M</span>
-            </div>
-            <div className="text-left">
-              <p className="text-sm font-semibold text-gray-900">
-                Operations Lead
-              </p>
-              <p className="text-sm text-gray-500">Mokobara</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Metrics row */}
-        <div className="mt-16 pt-10 border-t border-gray-200">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 text-center">
-            <MetricItem
-              target={20}
-              suffix="%"
-              label="Reduction in stockouts"
-            />
-            <MetricItem target={8} suffix=" hrs/week" label="Saved per team" />
-            <MetricItem
-              target={95}
-              suffix="%+"
-              label="Fill rate improvement"
-            />
-            <div>
-              <p className="text-3xl md:text-4xl font-bold tracking-tight text-accent">
-                &lt; 1 week
-              </p>
-              <p className="mt-2 text-sm text-gray-500">Time to go live</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Trusted by */}
-        <div className="mt-10 pt-8 border-t border-gray-200 flex flex-wrap items-center justify-center gap-8">
-          <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">
-            Trusted by
+    <section
+      id="customers"
+      className="v4-sec"
+      style={{ background: "var(--ink)", color: "var(--bg)", scrollMarginTop: 80 }}
+    >
+      <div className="v4-proof-grid">
+        <div>
+          <span className="eyebrow" style={{ color: "#a8a8b8" }}>
+            Customer · Mokobara
           </span>
-          {["Mokobara", "Koparo"].map((name) => (
-            <span
-              key={name}
-              className="text-xl font-bold text-gray-300 tracking-tight"
+          <blockquote
+            className="reveal"
+            style={{
+              fontSize: "clamp(24px, 2.6vw, 36px)",
+              lineHeight: 1.15,
+              fontWeight: 430,
+              letterSpacing: -0.8,
+              margin: "24px 0 32px",
+            }}
+          >
+            &ldquo;Honestly the biggest thing is we stopped firefighting. The team isn&apos;t chasing
+            Excel files on Monday mornings anymore — Reparo tells us what to do, we check the reasoning,
+            and we ship the POs. Our stockouts on Amazon have basically disappeared.&rdquo;
+          </blockquote>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: "50%",
+                background: "var(--cream)",
+                color: "var(--ink)",
+                display: "grid",
+                placeItems: "center",
+                fontWeight: 500,
+                flexShrink: 0,
+              }}
             >
-              {name}
-            </span>
+              M
+            </div>
+            <div>
+              <div style={{ fontWeight: 500 }}>Operations Lead</div>
+              <div style={{ fontSize: 13, opacity: 0.6 }}>Mokobara</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="v4-g2-16">
+          {STATS.map(([value, unit, label, prefix]) => (
+            <div
+              key={label}
+              style={{
+                border: "1px solid rgba(255,255,255,0.1)",
+                borderRadius: 12,
+                padding: 24,
+              }}
+            >
+              <div
+                style={{
+                  fontSize: "clamp(34px, 3.2vw, 44px)",
+                  fontWeight: 460,
+                  letterSpacing: -1.2,
+                  color: "var(--blue)",
+                  lineHeight: 1,
+                }}
+              >
+                {prefix}
+                <CountUp to={value} />
+                {unit}
+              </div>
+              <div style={{ fontSize: 13, opacity: 0.7, marginTop: 8 }}>{label}</div>
+            </div>
           ))}
         </div>
       </div>

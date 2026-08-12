@@ -639,7 +639,7 @@ export default function ProductPage() {
           <div className="hero-dots" />
           <div className="grid-lines" />
 
-          <div className="relative pt-20 md:pt-[120px] pb-16 md:pb-24 px-6">
+          <div className="relative pt-12 md:pt-20 pb-16 md:pb-24 px-6">
             <div className="max-w-container mx-auto text-center">
               <h1 className="text-[40px] leading-[1.15] md:text-[56px] lg:text-[64px] font-bold tracking-[-0.03em] text-white">
                 Engineered for your{" "}
