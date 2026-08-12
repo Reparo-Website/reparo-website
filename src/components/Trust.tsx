@@ -1,3 +1,6 @@
+// Currently unmounted — removed from the homepage until the compliance claims are
+// real. When re-adding, renumber the eyebrows: Trust becomes 04 and Integrations 05.
+
 const BADGES: [string, string][] = [
   ["SOC 2", "Type II"],
   ["GDPR", "Compliant"],

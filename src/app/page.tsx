@@ -8,7 +8,6 @@ import ProductOverview from "@/components/ProductOverview";
 import Features from "@/components/Features";
 import SocialProof from "@/components/SocialProof";
 import HowItWorks from "@/components/HowItWorks";
-import Trust from "@/components/Trust";
 import Integrations from "@/components/Integrations";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
@@ -29,7 +28,6 @@ export default function Home() {
         <Features />
         <SocialProof />
         <HowItWorks />
-        <Trust />
         <Integrations />
         <FinalCTA />
       </main>
