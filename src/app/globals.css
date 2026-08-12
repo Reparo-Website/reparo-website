@@ -983,3 +983,27 @@ body {
 .v4-footer-grid > * {
   min-width: 0;
 }
+
+/* Alternating feature rows: swap the text/visual order on wide screens only,
+   so the stacked mobile order stays text-then-visual throughout. */
+@media (min-width: 901px) {
+  .v4-g2-80.v4-flip > :first-child {
+    order: 2;
+  }
+  .v4-g2-80.v4-flip > :last-child {
+    order: 1;
+  }
+}
+
+/* Meter bar used by the channel-health and warehouse-health mockups */
+.v4-meter {
+  height: 4px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.v4-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}

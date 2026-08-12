@@ -15,7 +15,7 @@ export default function Integrations() {
     <section className="v4-sec" style={{ borderTop: "1px solid var(--rule)" }}>
       <div className="v4-int-grid">
         <div>
-          <span className="eyebrow">05 · Integrations</span>
+          <span className="eyebrow">04 · Integrations</span>
           <h2
             className="reveal"
             style={{
